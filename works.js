@@ -288,7 +288,25 @@ const HTML_CONTENT = `<!DOCTYPE html>
       transition: border-color 0.15s;
     }
     .picker-btn:hover { border-color: #a5b4fc; }
-    .picker-flag { font-size: 1.18rem; line-height: 1; }
+    .picker-flag { font-size: 1.1rem; line-height: 1; }
+    .iso-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .iso-badge.is-globe { background: var(--soft); color: var(--muted); font-size: 0.85rem; }
     .picker-caret { margin-left: auto; color: #94a3b8; font-size: 0.72rem; }
     .picker-menu {
       position: absolute;
@@ -534,36 +552,80 @@ const HTML_CONTENT = `<!DOCTYPE html>
       "cdns.doon.eu.org", "sub.danfeng.eu.org", "cf.zhetengsha.eu.org"
     ];
     const COUNTRY_LIST = [
+      // 亚太 (20)
       { flag: "🇭🇰", name: "香港", code: "hk", kw: ["hong kong", "hongkong"] },
+      { flag: "🇨🇳", name: "台湾", code: "tw", kw: ["taiwan", "taipei", "台灣", "🇹🇼"] },
+      { flag: "🇲🇴", name: "澳门", code: "mo", kw: ["macau", "macao", "澳門"] },
       { flag: "🇯🇵", name: "日本", code: "jp", kw: ["japan", "tokyo", "osaka"] },
       { flag: "🇸🇬", name: "新加坡", code: "sg", kw: ["singapore", "狮城"] },
-      { flag: "🇺🇸", name: "美国", code: "us", kw: ["usa", "united states", "america", "los angeles", "san jose", "seattle"] },
-      { flag: "🇬🇧", name: "英国", code: "uk", kw: ["gb", "britain", "london", "united kingdom"] },
-      { flag: "🇩🇪", name: "德国", code: "de", kw: ["germany", "frankfurt"] },
-      { flag: "🇫🇷", name: "法国", code: "fr", kw: ["france", "paris"] },
-      { flag: "🇳🇱", name: "荷兰", code: "nl", kw: ["netherlands", "amsterdam"] },
-      { flag: "🇨🇦", name: "加拿大", code: "ca", kw: ["canada", "toronto"] },
-      { flag: "🇦🇺", name: "澳大利亚", code: "au", kw: ["australia", "sydney", "澳洲"] },
       { flag: "🇰🇷", name: "韩国", code: "kr", kw: ["korea", "seoul"] },
-      { flag: "🇹🇼", name: "台湾", code: "tw", kw: ["taiwan", "taipei", "台灣"] },
-      { flag: "🇷🇺", name: "俄罗斯", code: "ru", kw: ["russia", "moscow"] },
-      { flag: "🇹🇷", name: "土耳其", code: "tr", kw: ["turkey", "istanbul"] },
-      { flag: "🇧🇷", name: "巴西", code: "br", kw: ["brazil"] },
-      { flag: "🇦🇷", name: "阿根廷", code: "ar", kw: ["argentina"] },
-      { flag: "🇮🇳", name: "印度", code: "in", kw: ["india", "mumbai"] },
-      { flag: "🇮🇩", name: "印尼", code: "id", kw: ["indonesia", "jakarta"] },
-      { flag: "🇵🇭", name: "菲律宾", code: "ph", kw: ["philippines", "manila"] },
+      { flag: "🇲🇾", name: "马来西亚", code: "my", kw: ["malaysia", "大马", "kuala lumpur"] },
       { flag: "🇹🇭", name: "泰国", code: "th", kw: ["thailand", "bangkok"] },
-      { flag: "🇻🇳", name: "越南", code: "vn", kw: ["vietnam"] },
-      { flag: "🇲🇾", name: "马来西亚", code: "my", kw: ["malaysia", "大马"] },
-      { flag: "🇺🇦", name: "乌克兰", code: "ua", kw: ["ukraine"] },
-      { flag: "🇵🇱", name: "波兰", code: "pl", kw: ["poland", "warsaw"] },
-      { flag: "🇨🇭", name: "瑞士", code: "ch", kw: ["switzerland", "zurich"] },
+      { flag: "🇻🇳", name: "越南", code: "vn", kw: ["vietnam", "hanoi", "ho chi minh"] },
+      { flag: "🇵🇭", name: "菲律宾", code: "ph", kw: ["philippines", "manila"] },
+      { flag: "🇮🇩", name: "印度尼西亚", code: "id", kw: ["indonesia", "jakarta", "印尼"] },
+      { flag: "🇮🇳", name: "印度", code: "in", kw: ["india", "mumbai"] },
+      { flag: "🇦🇺", name: "澳大利亚", code: "au", kw: ["australia", "sydney", "澳洲", "melbourne"] },
+      { flag: "🇳🇿", name: "新西兰", code: "nz", kw: ["new zealand", "auckland"] },
+      { flag: "🇰🇭", name: "柬埔寨", code: "kh", kw: ["cambodia", "phnom penh"] },
+      { flag: "🇲🇲", name: "缅甸", code: "mm", kw: ["myanmar", "burma", "yangon"] },
+      { flag: "🇧🇩", name: "孟加拉", code: "bd", kw: ["bangladesh", "dhaka"] },
+      { flag: "🇵🇰", name: "巴基斯坦", code: "pk", kw: ["pakistan", "karachi"] },
+      { flag: "🇲🇳", name: "蒙古", code: "mn", kw: ["mongolia", "ulaanbaatar"] },
+      { flag: "🇨🇳", name: "中国大陆", code: "cn", kw: ["china", "mainland", "beijing", "shanghai", "guangzhou", "中国"] },
+      // 欧美主流 (28)
+      { flag: "🇺🇸", name: "美国", code: "us", kw: ["usa", "united states", "america", "los angeles", "san jose", "seattle", "new york", "dallas"] },
+      { flag: "🇨🇦", name: "加拿大", code: "ca", kw: ["canada", "toronto", "vancouver", "montreal"] },
+      { flag: "🇬🇧", name: "英国", code: "uk", kw: ["gb", "britain", "london", "united kingdom"] },
+      { flag: "🇩🇪", name: "德国", code: "de", kw: ["germany", "frankfurt", "berlin", "munich"] },
+      { flag: "🇫🇷", name: "法国", code: "fr", kw: ["france", "paris", "marseille"] },
+      { flag: "🇳🇱", name: "荷兰", code: "nl", kw: ["netherlands", "amsterdam"] },
+      { flag: "🇨🇭", name: "瑞士", code: "ch", kw: ["switzerland", "zurich", "geneva"] },
       { flag: "🇸🇪", name: "瑞典", code: "se", kw: ["sweden", "stockholm"] },
       { flag: "🇳🇴", name: "挪威", code: "no", kw: ["norway", "oslo"] },
       { flag: "🇫🇮", name: "芬兰", code: "fi", kw: ["finland", "helsinki"] },
-      { flag: "🇿🇦", name: "南非", code: "za", kw: ["south africa"] },
-      { flag: "🌐", name: "未知", code: "xx", kw: [] }
+      { flag: "🇩🇰", name: "丹麦", code: "dk", kw: ["denmark", "copenhagen"] },
+      { flag: "🇮🇸", name: "冰岛", code: "is", kw: ["iceland", "reykjavik"] },
+      { flag: "🇮🇪", name: "爱尔兰", code: "ie", kw: ["ireland", "dublin"] },
+      { flag: "🇮🇹", name: "意大利", code: "it", kw: ["italy", "milan", "rome"] },
+      { flag: "🇪🇸", name: "西班牙", code: "es", kw: ["spain", "madrid", "barcelona"] },
+      { flag: "🇵🇹", name: "葡萄牙", code: "pt", kw: ["portugal", "lisbon"] },
+      { flag: "🇧🇪", name: "比利时", code: "be", kw: ["belgium", "brussels"] },
+      { flag: "🇦🇹", name: "奥地利", code: "at", kw: ["austria", "vienna"] },
+      { flag: "🇱🇺", name: "卢森堡", code: "lu", kw: ["luxembourg"] },
+      { flag: "🇵🇱", name: "波兰", code: "pl", kw: ["poland", "warsaw"] },
+      { flag: "🇨🇿", name: "捷克", code: "cz", kw: ["czech", "prague"] },
+      { flag: "🇭🇺", name: "匈牙利", code: "hu", kw: ["hungary", "budapest"] },
+      { flag: "🇷🇴", name: "罗马尼亚", code: "ro", kw: ["romania", "bucharest"] },
+      { flag: "🇧🇬", name: "保加利亚", code: "bg", kw: ["bulgaria", "sofia"] },
+      { flag: "🇬🇷", name: "希腊", code: "gr", kw: ["greece", "athens"] },
+      { flag: "🇺🇦", name: "乌克兰", code: "ua", kw: ["ukraine", "kyiv", "kiev"] },
+      { flag: "🇷🇺", name: "俄罗斯", code: "ru", kw: ["russia", "moscow", "st petersburg"] },
+      { flag: "🇹🇷", name: "土耳其", code: "tr", kw: ["turkey", "turkiye", "istanbul"] },
+      // 东欧 / 独联体 / 巴尔干 (7)
+      { flag: "🇪🇪", name: "爱沙尼亚", code: "ee", kw: ["estonia", "tallinn"] },
+      { flag: "🇱🇻", name: "拉脱维亚", code: "lv", kw: ["latvia", "riga"] },
+      { flag: "🇱🇹", name: "立陶宛", code: "lt", kw: ["lithuania", "vilnius"] },
+      { flag: "🇲🇩", name: "摩尔多瓦", code: "md", kw: ["moldova", "chisinau"] },
+      { flag: "🇷🇸", name: "塞尔维亚", code: "rs", kw: ["serbia", "belgrade"] },
+      { flag: "🇰🇿", name: "哈萨克斯坦", code: "kz", kw: ["kazakhstan", "almaty"] },
+      { flag: "🇬🇪", name: "格鲁吉亚", code: "ge", kw: ["georgia", "tbilisi"] },
+      // 中东 / 拉美 / 非洲 (13)
+      { flag: "🇦🇪", name: "阿联酋", code: "ae", kw: ["uae", "dubai", "abu dhabi", "迪拜", "united arab emirates"] },
+      { flag: "🇮🇱", name: "以色列", code: "il", kw: ["israel", "tel aviv"] },
+      { flag: "🇸🇦", name: "沙特阿拉伯", code: "sa", kw: ["saudi", "riyadh", "沙特"] },
+      { flag: "🇶🇦", name: "卡塔尔", code: "qa", kw: ["qatar", "doha"] },
+      { flag: "🇧🇷", name: "巴西", code: "br", kw: ["brazil", "sao paulo"] },
+      { flag: "🇦🇷", name: "阿根廷", code: "ar", kw: ["argentina", "buenos aires"] },
+      { flag: "🇨🇱", name: "智利", code: "cl", kw: ["chile", "santiago"] },
+      { flag: "🇲🇽", name: "墨西哥", code: "mx", kw: ["mexico"] },
+      { flag: "🇨🇴", name: "哥伦比亚", code: "co", kw: ["colombia", "bogota"] },
+      { flag: "🇵🇪", name: "秘鲁", code: "pe", kw: ["peru", "lima"] },
+      { flag: "🇿🇦", name: "南非", code: "za", kw: ["south africa", "johannesburg"] },
+      { flag: "🇪🇬", name: "埃及", code: "eg", kw: ["egypt", "cairo"] },
+      { flag: "🇳🇬", name: "尼日利亚", code: "ng", kw: ["nigeria", "lagos"] },
+      // 其他 (1)
+      { flag: "🌐", name: "未知", code: "xx", kw: ["unknown", "other"] }
     ];
     const SUB_TYPES = [
       { name: "Xray Link", path: "/x/" },
@@ -608,22 +670,44 @@ const HTML_CONTENT = `<!DOCTYPE html>
       return cfg;
     }
 
+    const AMBIGUOUS_CODES = new Set(["xx", "in", "id", "no", "is", "at", "be", "it", "my", "co"]);
+
+    function renderIsoBadgeHtml(c) {
+      if (c.code === "xx") return '<span class="iso-badge is-globe">🌐</span>';
+      return '<span class="iso-badge">' + c.code.toUpperCase() + '</span>';
+    }
+
+    function formatNodeRemark(c, domain, suffix = "") {
+      if (c.code === "xx") return "🌐 " + domain + suffix;
+      return c.flag + " " + c.name + " " + domain + suffix;
+    }
+
     function detectCountry(remark) {
       if (!remark || typeof remark !== "string") return null;
-      for (const c of COUNTRY_LIST) {
-        if (c.code === "xx") continue;
-        if (remark.includes(c.flag)) return c;
+      // Match raw flags (note TW shares CN flag on output so check TW emoji keyword first!)
+      if (remark.includes("🇹🇼")) {
+        const tw = COUNTRY_LIST.find(c => c.code === "tw");
+        if (tw) return tw;
       }
+      // Check Chinese names & explicit keywords first (longer names like 印度尼西亚 before 印度)
+      const byNameLen = COUNTRY_LIST.filter(c => c.code !== "xx").slice().sort((a, b) => b.name.length - a.name.length);
       const lower = remark.toLowerCase();
-      for (const c of COUNTRY_LIST) {
-        if (c.code === "xx") continue;
+      for (const c of byNameLen) {
         if (remark.includes(c.name)) return c;
         for (const k of c.kw) {
+          if (k === "🇹🇼") continue;
           if (lower.includes(k)) return c;
         }
       }
       for (const c of COUNTRY_LIST) {
-        if (c.code === "xx" || c.code === "in" || c.code === "id" || c.code === "no") continue;
+        if (c.code === "xx" || c.code === "cn") continue;
+        if (remark.includes(c.flag)) return c;
+      }
+      if (remark.includes("🇨🇳")) {
+        return COUNTRY_LIST.find(c => c.code === "cn") || null;
+      }
+      for (const c of COUNTRY_LIST) {
+        if (AMBIGUOUS_CODES.has(c.code)) continue;
         const re = new RegExp("(^|[^a-zA-Z])" + c.code + "([^a-zA-Z]|$)", "i");
         if (re.test(remark)) return c;
       }
@@ -713,7 +797,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
         const preview = document.createElement("span");
         preview.className = "meta-preview";
         const origLabel = cfg.ps ? (cfg.ps + " · ") : "";
-        preview.textContent = origLabel + "输出示例：" + entry.country.flag + " cf.130519.xyz";
+        preview.textContent = origLabel + "输出示例：" + formatNodeRemark(entry.country, "cf.130519.xyz");
         metaEl.appendChild(preview);
       } catch (err) {
         entryEl.classList.add("is-error");
@@ -753,7 +837,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
         pickerBtn.className = "picker-btn";
         pickerBtn.setAttribute("aria-expanded", openPickerIdx === idx ? "true" : "false");
         pickerBtn.innerHTML =
-          '<span class="picker-flag">' + entry.country.flag + '</span>' +
+          renderIsoBadgeHtml(entry.country) +
           '<span>' + entry.country.name + '</span>' +
           '<span class="picker-caret">▾</span>';
 
@@ -764,7 +848,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
         searchWrap.className = "picker-search";
         const searchInp = document.createElement("input");
         searchInp.type = "text";
-        searchInp.placeholder = "搜索中文 / 代码 (如 jp)...";
+        searchInp.placeholder = "搜索 " + COUNTRY_LIST.length + " 个国家/地区 (中文/代码)...";
         searchWrap.appendChild(searchInp);
 
         const listEl = document.createElement("div");
@@ -792,9 +876,8 @@ const HTML_CONTENT = `<!DOCTYPE html>
             opt.type = "button";
             opt.className = "picker-item" + (c.name === entry.country.name ? " active" : "");
             opt.innerHTML =
-              '<span style="font-size:1.1rem;">' + c.flag + '</span>' +
-              '<span>' + c.name + '</span>' +
-              '<span class="picker-item-code">' + (c.code === "xx" ? "" : c.code) + '</span>';
+              renderIsoBadgeHtml(c) +
+              '<span>' + c.name + '</span>';
             opt.addEventListener("click", (e) => {
               e.stopPropagation();
               entry.country = c;
@@ -869,7 +952,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
               if (detected && detected.name !== entry.country.name) {
                 entry.country = detected;
                 pickerBtn.innerHTML =
-                  '<span class="picker-flag">' + entry.country.flag + '</span>' +
+                  renderIsoBadgeHtml(entry.country) +
                   '<span>' + entry.country.name + '</span>' +
                   '<span class="picker-caret">▾</span>';
               }
@@ -913,7 +996,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
       const target = nodeEntries[0].country;
       nodeEntries.forEach(n => { n.country = target; n.manualCountry = true; });
       renderNodeRows();
-      showToast("已将全部节点设为 " + target.flag + " " + target.name);
+      showToast("已将全部节点设为 " + target.name + (target.code === "xx" ? "" : " (" + target.code.toUpperCase() + ")"));
     });
     document.getElementById("clearNodesBtn").addEventListener("click", () => {
       nodeEntries = [makeNodeEntry()];
@@ -1088,19 +1171,19 @@ const HTML_CONTENT = `<!DOCTYPE html>
         return setError(err.message);
       }
 
-      // Count how many nodes share each country flag so numbering only appears when needed
-      const flagTotals = {};
+      // Count how many nodes share each country code so numbering only appears when needed
+      const codeTotals = {};
       for (const p of parsedEntries) {
-        flagTotals[p.country.flag] = (flagTotals[p.country.flag] || 0) + 1;
+        codeTotals[p.country.code] = (codeTotals[p.country.code] || 0) + 1;
       }
-      const flagCursor = {};
+      const codeCursor = {};
       const nodes = [];
       for (const p of parsedEntries) {
-        const flag = p.country.flag;
-        flagCursor[flag] = (flagCursor[flag] || 0) + 1;
-        const suffix = flagTotals[flag] > 1 ? (" #" + flagCursor[flag]) : "";
+        const code = p.country.code;
+        codeCursor[code] = (codeCursor[code] || 0) + 1;
+        const suffix = codeTotals[code] > 1 ? (" #" + codeCursor[code]) : "";
         for (const domain of validDomains) {
-          const ps = flag + " " + domain + suffix;
+          const ps = formatNodeRemark(p.country, domain, suffix);
           const nextCfg = Object.assign({}, p.cfg, { add: domain, ps });
           nodes.push({ domain, ps, vmess: "vmess://" + encodeBase64Utf8(JSON.stringify(nextCfg)) });
         }
