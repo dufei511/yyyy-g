@@ -132,6 +132,8 @@ const HTML_CONTENT = `<!DOCTYPE html>
       --primary-soft: #eef2ff;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
       --radius: 20px;
     }
     body {
@@ -142,7 +144,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 860px; margin: 0 auto; padding: 24px 16px 72px; }
+    .container { max-width: 880px; margin: 0 auto; padding: 24px 16px 72px; }
     header { text-align: center; padding: 28px 0 32px; }
     header h1 { margin: 0 0 8px; font-size: clamp(1.75rem, 4vw, 2.35rem); font-weight: 900; letter-spacing: -0.02em; }
     header p { margin: 0; color: var(--subtle); font-size: 0.95rem; }
@@ -164,19 +166,18 @@ const HTML_CONTENT = `<!DOCTYPE html>
     }
     .card-title { font-size: 0.85rem; font-weight: 800; color: #334155; letter-spacing: 0.06em; text-transform: uppercase; }
     .card-hint { font-size: 0.78rem; color: var(--subtle); }
-    textarea, input[type="text"] {
+    input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       color: var(--text);
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       outline: none;
       transition: border-color 0.15s, background 0.15s;
     }
-    textarea:focus, input[type="text"]:focus { border-color: var(--primary); background: #fff; }
-    textarea { min-height: 112px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    input[type="text"]:focus { border-color: var(--primary); background: #fff; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -197,14 +198,14 @@ const HTML_CONTENT = `<!DOCTYPE html>
     }
     .btn-pill:hover { background: #e0e7ff; }
     .btn-ghost {
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 10px;
       font-size: 0.75rem;
       font-weight: 700;
       background: var(--soft);
       color: var(--muted);
     }
-    .btn-ghost:hover { background: var(--primary); color: #fff; }
+    .btn-ghost:hover { background: #e2e8f0; color: var(--text); }
     .btn-primary {
       width: 100%;
       padding: 17px 20px;
@@ -228,61 +229,143 @@ const HTML_CONTENT = `<!DOCTYPE html>
     }
     .btn-icon:hover { background: var(--primary); color: #fff; }
     .btn-del {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: transparent;
       color: #f87171;
-      font-size: 1rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
     .btn-del:hover { background: var(--danger-soft); color: var(--danger); }
-    .picker-wrap { position: relative; }
-    .picker-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
+    .node-rows { display: flex; flex-direction: column; gap: 12px; }
+    .node-entry {
       background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      text-align: left;
+      border-radius: 16px;
+      padding: 12px;
+      transition: border-color 0.15s;
+    }
+    .node-entry.is-valid { border-color: #c7d2fe; background: #fafbff; }
+    .node-entry.is-error { border-color: #fecaca; background: #fffafb; }
+    .node-entry-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .node-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      flex-shrink: 0;
+    }
+    .picker-wrap { position: relative; flex-shrink: 0; }
+    .picker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 12px;
+      min-width: 132px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      transition: border-color 0.15s;
     }
     .picker-btn:hover { border-color: #a5b4fc; }
-    .picker-flag { font-size: 1.4rem; line-height: 1; }
-    .picker-name { font-weight: 700; color: #334155; }
-    .picker-preview { margin-left: auto; font-size: 0.76rem; color: var(--subtle); font-family: ui-monospace, monospace; }
+    .picker-flag { font-size: 1.18rem; line-height: 1; }
+    .picker-caret { margin-left: auto; color: #94a3b8; font-size: 0.72rem; }
     .picker-menu {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 6px);
       left: 0;
-      right: 0;
+      width: 240px;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.2);
-      z-index: 30;
+      border-radius: 14px;
+      box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.22);
+      z-index: 40;
       overflow: hidden;
     }
-    .picker-search { padding: 10px; border-bottom: 1px solid var(--soft); }
-    .picker-list { max-height: 240px; overflow-y: auto; }
+    .picker-search { padding: 8px; border-bottom: 1px solid var(--soft); }
+    .picker-search input { padding: 8px 10px; font-size: 0.82rem; border-radius: 9px; }
+    .picker-list { max-height: 220px; overflow-y: auto; }
     .picker-item {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 9px;
+      padding: 8px 12px;
       border: none;
       background: transparent;
       cursor: pointer;
       text-align: left;
       font: inherit;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: #475569;
     }
     .picker-item:hover, .picker-item.active { background: var(--primary-soft); color: var(--primary); }
+    .picker-item-code { margin-left: auto; font-size: 0.7rem; color: var(--subtle); font-family: ui-monospace, monospace; text-transform: uppercase; }
+    .node-input-wrap { flex: 1; min-width: 200px; }
+    .node-input-wrap input { background: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; height: 40px; }
+    .node-meta {
+      margin-top: 7px;
+      padding-left: 38px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .badge-err {
+      display: inline-flex;
+      align-items: center;
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .meta-preview { color: var(--subtle); font-family: ui-monospace, monospace; word-break: break-all; }
+    .node-footer { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    .add-dashed {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .add-dashed:hover { background: var(--bg); color: var(--primary); border-color: #a5b4fc; }
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -302,18 +385,6 @@ const HTML_CONTENT = `<!DOCTYPE html>
     .domain-list { display: flex; flex-direction: column; gap: 10px; }
     .domain-row { display: flex; gap: 8px; align-items: center; }
     .domain-row input { font-family: ui-monospace, monospace; }
-    .add-dashed {
-      width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1.5px dashed var(--border);
-      background: transparent;
-      color: var(--subtle);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .add-dashed:hover { background: var(--bg); color: var(--muted); }
     .error-box {
       background: var(--danger-soft);
       color: var(--danger);
@@ -349,7 +420,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
       color: var(--muted);
       word-break: break-all;
     }
-    .nodes-scroll { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+    .nodes-scroll { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
     .node-item {
       display: flex;
       align-items: center;
@@ -377,7 +448,6 @@ const HTML_CONTENT = `<!DOCTYPE html>
       font-weight: 700;
       box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.35);
       z-index: 60;
-      transition: opacity 0.2s, transform 0.2s;
     }
     .hidden { display: none !important; }
     .fade-in { animation: fadeIn 0.32s ease-out forwards; }
@@ -385,8 +455,12 @@ const HTML_CONTENT = `<!DOCTYPE html>
     .scroll::-webkit-scrollbar { width: 5px; }
     .scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
     .scroll::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 10px; }
-    .actions-inline { display: flex; gap: 8px; align-items: center; }
+    .actions-inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     footer { text-align: center; color: var(--subtle); font-size: 0.76rem; margin-top: 28px; }
+    @media (max-width: 600px) {
+      .node-meta { padding-left: 0; }
+      .picker-menu { width: min(260px, 82vw); }
+    }
   </style>
 </head>
 <body>
@@ -395,35 +469,19 @@ const HTML_CONTENT = `<!DOCTYPE html>
   <div class="container">
     <header>
       <h1>VMess 订阅生成器 Pro</h1>
-      <p>零外部依赖 · UTF-8 中文兼容 · 多节点批量 · 内部服务直连</p>
+      <p>零外部依赖 · 每节点独立地区 · 智能识别与拆分 · 内部服务直连</p>
     </header>
 
     <section class="card">
       <div class="card-head">
-        <span class="card-title">原始 VMess 节点</span>
-        <span class="card-hint">支持一次粘贴多行，每行一条 vmess:// 链接</span>
+        <span class="card-title">VMess 节点与归属地配置</span>
+        <span class="card-hint">每个节点可独立选地区；粘贴多行自动拆分并识别备注中的国旗/国家</span>
       </div>
-      <textarea id="vmessInput" placeholder="在此粘贴一条或多条 vmess:// 原始节点（支持中文备注）"></textarea>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <span class="card-title">节点归属地</span>
-        <span class="card-hint">国旗将自动拼接在节点名称前</span>
-      </div>
-      <div class="picker-wrap" id="countryPickerWrap">
-        <button type="button" class="picker-btn" id="countryTrigger" aria-expanded="false">
-          <span class="picker-flag" id="countryFlag">🇭🇰</span>
-          <span class="picker-name" id="countryName">香港</span>
-          <span class="picker-preview" id="countryPreview">预览：🇭🇰 cf.130519.xyz</span>
-          <span style="color:#cbd5e1">▾</span>
-        </button>
-        <div class="picker-menu hidden" id="countryMenu">
-          <div class="picker-search">
-            <input type="text" id="countrySearch" placeholder="搜索国家或地区...">
-          </div>
-          <div class="picker-list scroll" id="countryList"></div>
-        </div>
+      <div id="nodeRows" class="node-rows"></div>
+      <div class="node-footer">
+        <button type="button" class="add-dashed" id="addNodeBtn">+ 添加节点</button>
+        <button type="button" class="btn btn-ghost" id="syncCountryBtn" title="将第 1 个节点的地区应用到全部节点">同步全部地区</button>
+        <button type="button" class="btn btn-ghost" id="clearNodesBtn">清空</button>
       </div>
     </section>
 
@@ -476,21 +534,36 @@ const HTML_CONTENT = `<!DOCTYPE html>
       "cdns.doon.eu.org", "sub.danfeng.eu.org", "cf.zhetengsha.eu.org"
     ];
     const COUNTRY_LIST = [
-      { flag: "🇭🇰", name: "香港" }, { flag: "🇯🇵", name: "日本" },
-      { flag: "🇸🇬", name: "新加坡" }, { flag: "🇺🇸", name: "美国" },
-      { flag: "🇬🇧", name: "英国" }, { flag: "🇩🇪", name: "德国" },
-      { flag: "🇫🇷", name: "法国" }, { flag: "🇳🇱", name: "荷兰" },
-      { flag: "🇨🇦", name: "加拿大" }, { flag: "🇦🇺", name: "澳大利亚" },
-      { flag: "🇰🇷", name: "韩国" }, { flag: "🇹🇼", name: "台湾" },
-      { flag: "🇷🇺", name: "俄罗斯" }, { flag: "🇹🇷", name: "土耳其" },
-      { flag: "🇧🇷", name: "巴西" }, { flag: "🇦🇷", name: "阿根廷" },
-      { flag: "🇮🇳", name: "印度" }, { flag: "🇮🇩", name: "印尼" },
-      { flag: "🇵🇭", name: "菲律宾" }, { flag: "🇹🇭", name: "泰国" },
-      { flag: "🇻🇳", name: "越南" }, { flag: "🇲🇾", name: "马来西亚" },
-      { flag: "🇺🇦", name: "乌克兰" }, { flag: "🇵🇱", name: "波兰" },
-      { flag: "🇨🇭", name: "瑞士" }, { flag: "🇸🇪", name: "瑞典" },
-      { flag: "🇳🇴", name: "挪威" }, { flag: "🇫🇮", name: "芬兰" },
-      { flag: "🇿🇦", name: "南非" }, { flag: "🌐", name: "未知" }
+      { flag: "🇭🇰", name: "香港", code: "hk", kw: ["hong kong", "hongkong"] },
+      { flag: "🇯🇵", name: "日本", code: "jp", kw: ["japan", "tokyo", "osaka"] },
+      { flag: "🇸🇬", name: "新加坡", code: "sg", kw: ["singapore", "狮城"] },
+      { flag: "🇺🇸", name: "美国", code: "us", kw: ["usa", "united states", "america", "los angeles", "san jose", "seattle"] },
+      { flag: "🇬🇧", name: "英国", code: "uk", kw: ["gb", "britain", "london", "united kingdom"] },
+      { flag: "🇩🇪", name: "德国", code: "de", kw: ["germany", "frankfurt"] },
+      { flag: "🇫🇷", name: "法国", code: "fr", kw: ["france", "paris"] },
+      { flag: "🇳🇱", name: "荷兰", code: "nl", kw: ["netherlands", "amsterdam"] },
+      { flag: "🇨🇦", name: "加拿大", code: "ca", kw: ["canada", "toronto"] },
+      { flag: "🇦🇺", name: "澳大利亚", code: "au", kw: ["australia", "sydney", "澳洲"] },
+      { flag: "🇰🇷", name: "韩国", code: "kr", kw: ["korea", "seoul"] },
+      { flag: "🇹🇼", name: "台湾", code: "tw", kw: ["taiwan", "taipei", "台灣"] },
+      { flag: "🇷🇺", name: "俄罗斯", code: "ru", kw: ["russia", "moscow"] },
+      { flag: "🇹🇷", name: "土耳其", code: "tr", kw: ["turkey", "istanbul"] },
+      { flag: "🇧🇷", name: "巴西", code: "br", kw: ["brazil"] },
+      { flag: "🇦🇷", name: "阿根廷", code: "ar", kw: ["argentina"] },
+      { flag: "🇮🇳", name: "印度", code: "in", kw: ["india", "mumbai"] },
+      { flag: "🇮🇩", name: "印尼", code: "id", kw: ["indonesia", "jakarta"] },
+      { flag: "🇵🇭", name: "菲律宾", code: "ph", kw: ["philippines", "manila"] },
+      { flag: "🇹🇭", name: "泰国", code: "th", kw: ["thailand", "bangkok"] },
+      { flag: "🇻🇳", name: "越南", code: "vn", kw: ["vietnam"] },
+      { flag: "🇲🇾", name: "马来西亚", code: "my", kw: ["malaysia", "大马"] },
+      { flag: "🇺🇦", name: "乌克兰", code: "ua", kw: ["ukraine"] },
+      { flag: "🇵🇱", name: "波兰", code: "pl", kw: ["poland", "warsaw"] },
+      { flag: "🇨🇭", name: "瑞士", code: "ch", kw: ["switzerland", "zurich"] },
+      { flag: "🇸🇪", name: "瑞典", code: "se", kw: ["sweden", "stockholm"] },
+      { flag: "🇳🇴", name: "挪威", code: "no", kw: ["norway", "oslo"] },
+      { flag: "🇫🇮", name: "芬兰", code: "fi", kw: ["finland", "helsinki"] },
+      { flag: "🇿🇦", name: "南非", code: "za", kw: ["south africa"] },
+      { flag: "🌐", name: "未知", code: "xx", kw: [] }
     ];
     const SUB_TYPES = [
       { name: "Xray Link", path: "/x/" },
@@ -533,6 +606,28 @@ const HTML_CONTENT = `<!DOCTYPE html>
         throw new Error("缺少有效的 VMess 配置字段 (id)");
       }
       return cfg;
+    }
+
+    function detectCountry(remark) {
+      if (!remark || typeof remark !== "string") return null;
+      for (const c of COUNTRY_LIST) {
+        if (c.code === "xx") continue;
+        if (remark.includes(c.flag)) return c;
+      }
+      const lower = remark.toLowerCase();
+      for (const c of COUNTRY_LIST) {
+        if (c.code === "xx") continue;
+        if (remark.includes(c.name)) return c;
+        for (const k of c.kw) {
+          if (lower.includes(k)) return c;
+        }
+      }
+      for (const c of COUNTRY_LIST) {
+        if (c.code === "xx" || c.code === "in" || c.code === "id" || c.code === "no") continue;
+        const re = new RegExp("(^|[^a-zA-Z])" + c.code + "([^a-zA-Z]|$)", "i");
+        if (re.test(remark)) return c;
+      }
+      return null;
     }
 
     let toastTimer = 0;
@@ -590,70 +685,247 @@ const HTML_CONTENT = `<!DOCTYPE html>
       } catch {}
     }
 
-    let selectedCountry = COUNTRY_LIST[0];
+    function makeNodeEntry(vmess = "", country = COUNTRY_LIST[0], manualCountry = false) {
+      return { vmess, country, manualCountry };
+    }
+
+    let nodeEntries = [makeNodeEntry()];
+    let openPickerIdx = -1;
     let usePreset = localStorage.getItem(STORAGE_KEY_MODE) !== "custom";
     let customDomains = loadCustomDomains();
     let generatedNodes = [];
 
-    const countryTrigger = document.getElementById("countryTrigger");
-    const countryMenu = document.getElementById("countryMenu");
-    const countrySearch = document.getElementById("countrySearch");
-    const countryListEl = document.getElementById("countryList");
+    const nodeRowsEl = document.getElementById("nodeRows");
 
-    function renderCountryButton() {
-      document.getElementById("countryFlag").textContent = selectedCountry.flag;
-      document.getElementById("countryName").textContent = selectedCountry.name;
-      document.getElementById("countryPreview").textContent = "预览：" + selectedCountry.flag + " cf.130519.xyz";
+    function updateEntryMeta(idx, metaEl, entryEl) {
+      const entry = nodeEntries[idx];
+      entryEl.classList.remove("is-valid", "is-error");
+      metaEl.innerHTML = "";
+      const raw = entry.vmess.trim();
+      if (!raw) return;
+      try {
+        const cfg = parseVmessLine(raw);
+        entryEl.classList.add("is-valid");
+        const okBadge = document.createElement("span");
+        okBadge.className = "badge-ok";
+        okBadge.textContent = "已解析";
+        metaEl.appendChild(okBadge);
+        const preview = document.createElement("span");
+        preview.className = "meta-preview";
+        const origLabel = cfg.ps ? (cfg.ps + " · ") : "";
+        preview.textContent = origLabel + "输出示例：" + entry.country.flag + " cf.130519.xyz";
+        metaEl.appendChild(preview);
+      } catch (err) {
+        entryEl.classList.add("is-error");
+        const errBadge = document.createElement("span");
+        errBadge.className = "badge-err";
+        errBadge.textContent = err.message;
+        metaEl.appendChild(errBadge);
+      }
     }
 
-    function renderCountryList(filter = "") {
-      const q = filter.trim().toLowerCase();
-      const items = COUNTRY_LIST.filter(c => !q || c.name.toLowerCase().includes(q) || c.flag.includes(q));
-      countryListEl.innerHTML = "";
-      if (!items.length) {
-        const empty = document.createElement("div");
-        empty.style.cssText = "padding:14px;text-align:center;color:#94a3b8;font-size:0.85rem;";
-        empty.textContent = "未找到匹配地区";
-        countryListEl.appendChild(empty);
-        return;
-      }
-      for (const c of items) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "picker-item" + (c.name === selectedCountry.name ? " active" : "");
-        btn.innerHTML = '<span style="font-size:1.2rem;">' + c.flag + '</span><span>' + c.name + '</span>';
-        btn.addEventListener("click", () => {
-          selectedCountry = c;
-          renderCountryButton();
-          closeCountryMenu();
+    function closeAllPickers() {
+      openPickerIdx = -1;
+      document.querySelectorAll(".picker-menu").forEach(m => m.classList.add("hidden"));
+      document.querySelectorAll(".picker-btn").forEach(b => b.setAttribute("aria-expanded", "false"));
+    }
+
+    function renderNodeRows() {
+      nodeRowsEl.innerHTML = "";
+      nodeEntries.forEach((entry, idx) => {
+        const rowCard = document.createElement("div");
+        rowCard.className = "node-entry";
+
+        const main = document.createElement("div");
+        main.className = "node-entry-main";
+
+        const badge = document.createElement("span");
+        badge.className = "node-index";
+        badge.textContent = "#" + (idx + 1);
+        main.appendChild(badge);
+
+        // Per-node country picker
+        const pickerWrap = document.createElement("div");
+        pickerWrap.className = "picker-wrap";
+
+        const pickerBtn = document.createElement("button");
+        pickerBtn.type = "button";
+        pickerBtn.className = "picker-btn";
+        pickerBtn.setAttribute("aria-expanded", openPickerIdx === idx ? "true" : "false");
+        pickerBtn.innerHTML =
+          '<span class="picker-flag">' + entry.country.flag + '</span>' +
+          '<span>' + entry.country.name + '</span>' +
+          '<span class="picker-caret">▾</span>';
+
+        const menu = document.createElement("div");
+        menu.className = "picker-menu" + (openPickerIdx === idx ? "" : " hidden");
+
+        const searchWrap = document.createElement("div");
+        searchWrap.className = "picker-search";
+        const searchInp = document.createElement("input");
+        searchInp.type = "text";
+        searchInp.placeholder = "搜索中文 / 代码 (如 jp)...";
+        searchWrap.appendChild(searchInp);
+
+        const listEl = document.createElement("div");
+        listEl.className = "picker-list scroll";
+
+        function fillCountries(filter = "") {
+          const q = filter.trim().toLowerCase();
+          const items = COUNTRY_LIST.filter(c =>
+            !q ||
+            c.name.toLowerCase().includes(q) ||
+            c.code.toLowerCase().includes(q) ||
+            c.flag.includes(q) ||
+            c.kw.some(k => k.includes(q))
+          );
+          listEl.innerHTML = "";
+          if (!items.length) {
+            const empty = document.createElement("div");
+            empty.style.cssText = "padding:12px;text-align:center;color:#94a3b8;font-size:0.82rem;";
+            empty.textContent = "未找到匹配地区";
+            listEl.appendChild(empty);
+            return;
+          }
+          for (const c of items) {
+            const opt = document.createElement("button");
+            opt.type = "button";
+            opt.className = "picker-item" + (c.name === entry.country.name ? " active" : "");
+            opt.innerHTML =
+              '<span style="font-size:1.1rem;">' + c.flag + '</span>' +
+              '<span>' + c.name + '</span>' +
+              '<span class="picker-item-code">' + (c.code === "xx" ? "" : c.code) + '</span>';
+            opt.addEventListener("click", (e) => {
+              e.stopPropagation();
+              entry.country = c;
+              entry.manualCountry = true;
+              openPickerIdx = -1;
+              renderNodeRows();
+            });
+            listEl.appendChild(opt);
+          }
+        }
+
+        fillCountries("");
+        searchInp.addEventListener("input", () => fillCountries(searchInp.value));
+        searchInp.addEventListener("click", (e) => e.stopPropagation());
+
+        pickerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasOpen = openPickerIdx === idx;
+          closeAllPickers();
+          if (!wasOpen) {
+            openPickerIdx = idx;
+            menu.classList.remove("hidden");
+            pickerBtn.setAttribute("aria-expanded", "true");
+            searchInp.value = "";
+            fillCountries("");
+            setTimeout(() => searchInp.focus(), 0);
+          }
         });
-        countryListEl.appendChild(btn);
-      }
+
+        menu.appendChild(searchWrap);
+        menu.appendChild(listEl);
+        pickerWrap.appendChild(pickerBtn);
+        pickerWrap.appendChild(menu);
+        main.appendChild(pickerWrap);
+
+        // VMess input
+        const inpWrap = document.createElement("div");
+        inpWrap.className = "node-input-wrap";
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = entry.vmess;
+        inp.placeholder = "粘贴 vmess:// 节点链接（粘贴多行自动拆分）";
+
+        const metaEl = document.createElement("div");
+        metaEl.className = "node-meta";
+
+        inp.addEventListener("paste", (e) => {
+          const text = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+          const lines = text.split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);
+          if (lines.length > 1) {
+            e.preventDefault();
+            const newItems = lines.map(line => {
+              let detected = null;
+              try {
+                const cfg = parseVmessLine(line);
+                detected = detectCountry(cfg.ps || "");
+              } catch {}
+              return makeNodeEntry(line, detected || entry.country, Boolean(detected));
+            });
+            nodeEntries.splice(idx, 1, ...newItems);
+            showToast("已智能拆分 " + newItems.length + " 个节点");
+            renderNodeRows();
+          }
+        });
+
+        inp.addEventListener("input", () => {
+          entry.vmess = inp.value;
+          if (!entry.manualCountry) {
+            try {
+              const cfg = parseVmessLine(entry.vmess);
+              const detected = detectCountry(cfg.ps || "");
+              if (detected && detected.name !== entry.country.name) {
+                entry.country = detected;
+                pickerBtn.innerHTML =
+                  '<span class="picker-flag">' + entry.country.flag + '</span>' +
+                  '<span>' + entry.country.name + '</span>' +
+                  '<span class="picker-caret">▾</span>';
+              }
+            } catch {}
+          }
+          updateEntryMeta(idx, metaEl, rowCard);
+        });
+
+        inpWrap.appendChild(inp);
+        main.appendChild(inpWrap);
+
+        if (nodeEntries.length > 1) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-del";
+          delBtn.title = "删除此节点";
+          delBtn.textContent = "✕";
+          delBtn.addEventListener("click", () => {
+            nodeEntries.splice(idx, 1);
+            if (openPickerIdx === idx) openPickerIdx = -1;
+            else if (openPickerIdx > idx) openPickerIdx -= 1;
+            renderNodeRows();
+          });
+          main.appendChild(delBtn);
+        }
+
+        rowCard.appendChild(main);
+        rowCard.appendChild(metaEl);
+        updateEntryMeta(idx, metaEl, rowCard);
+        nodeRowsEl.appendChild(rowCard);
+      });
     }
 
-    function openCountryMenu() {
-      countryMenu.classList.remove("hidden");
-      countryTrigger.setAttribute("aria-expanded", "true");
-      countrySearch.value = "";
-      renderCountryList("");
-      setTimeout(() => countrySearch.focus(), 0);
-    }
-
-    function closeCountryMenu() {
-      countryMenu.classList.add("hidden");
-      countryTrigger.setAttribute("aria-expanded", "false");
-    }
-
-    countryTrigger.addEventListener("click", () => {
-      if (countryMenu.classList.contains("hidden")) openCountryMenu();
-      else closeCountryMenu();
+    document.getElementById("addNodeBtn").addEventListener("click", () => {
+      const lastCountry = nodeEntries.length ? nodeEntries[nodeEntries.length - 1].country : COUNTRY_LIST[0];
+      nodeEntries.push(makeNodeEntry("", lastCountry, false));
+      renderNodeRows();
     });
-    countrySearch.addEventListener("input", () => renderCountryList(countrySearch.value));
-    document.addEventListener("click", (e) => {
-      if (!document.getElementById("countryPickerWrap").contains(e.target)) closeCountryMenu();
+    document.getElementById("syncCountryBtn").addEventListener("click", () => {
+      if (!nodeEntries.length) return;
+      const target = nodeEntries[0].country;
+      nodeEntries.forEach(n => { n.country = target; n.manualCountry = true; });
+      renderNodeRows();
+      showToast("已将全部节点设为 " + target.flag + " " + target.name);
     });
+    document.getElementById("clearNodesBtn").addEventListener("click", () => {
+      nodeEntries = [makeNodeEntry()];
+      openPickerIdx = -1;
+      document.getElementById("results").classList.add("hidden");
+      setError("");
+      renderNodeRows();
+    });
+
+    document.addEventListener("click", () => closeAllPickers());
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeCountryMenu();
+      if (e.key === "Escape") closeAllPickers();
     });
 
     const presetView = document.getElementById("presetDomainsView");
@@ -794,31 +1066,42 @@ const HTML_CONTENT = `<!DOCTYPE html>
       document.getElementById("results").classList.add("hidden");
       generatedNodes = [];
 
-      const rawText = document.getElementById("vmessInput").value;
-      const lines = rawText.split(/\\r?\\n/).map(s => s.trim()).filter(Boolean);
-      if (!lines.length) return setError("请输入至少一条原始 vmess:// 节点");
+      const activeEntries = nodeEntries
+        .map((e, i) => ({ entry: e, rowNum: i + 1, raw: e.vmess.trim() }))
+        .filter(x => x.raw.length > 0);
+      if (!activeEntries.length) return setError("请输入至少一条原始 vmess:// 节点");
 
       const domainCandidates = usePreset ? PRESET_DOMAINS : customDomains;
       const validDomains = [...new Set(domainCandidates.map(d => d.trim()).filter(Boolean))];
       if (!validDomains.length) return setError("请提供至少一个有效域名");
 
-      let baseConfigs;
+      let parsedEntries;
       try {
-        baseConfigs = lines.map((line, i) => {
-          try { return parseVmessLine(line); }
-          catch (err) { throw new Error("第 " + (i + 1) + " 行节点无效：" + err.message); }
+        parsedEntries = activeEntries.map(x => {
+          try {
+            return { cfg: parseVmessLine(x.raw), country: x.entry.country };
+          } catch (err) {
+            throw new Error("节点 #" + x.rowNum + " 无效：" + err.message);
+          }
         });
       } catch (err) {
         return setError(err.message);
       }
 
+      // Count how many nodes share each country flag so numbering only appears when needed
+      const flagTotals = {};
+      for (const p of parsedEntries) {
+        flagTotals[p.country.flag] = (flagTotals[p.country.flag] || 0) + 1;
+      }
+      const flagCursor = {};
       const nodes = [];
-      for (let i = 0; i < baseConfigs.length; i++) {
-        const cfg = baseConfigs[i];
-        const suffix = baseConfigs.length > 1 ? (" #" + (i + 1)) : "";
+      for (const p of parsedEntries) {
+        const flag = p.country.flag;
+        flagCursor[flag] = (flagCursor[flag] || 0) + 1;
+        const suffix = flagTotals[flag] > 1 ? (" #" + flagCursor[flag]) : "";
         for (const domain of validDomains) {
-          const ps = selectedCountry.flag + " " + domain + suffix;
-          const nextCfg = Object.assign({}, cfg, { add: domain, ps });
+          const ps = flag + " " + domain + suffix;
+          const nextCfg = Object.assign({}, p.cfg, { add: domain, ps });
           nodes.push({ domain, ps, vmess: "vmess://" + encodeBase64Utf8(JSON.stringify(nextCfg)) });
         }
       }
@@ -854,7 +1137,7 @@ const HTML_CONTENT = `<!DOCTYPE html>
       }
     });
 
-    renderCountryButton();
+    renderNodeRows();
     renderDomainMode();
   })();
   </script>
