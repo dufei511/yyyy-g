@@ -1,8 +1,17 @@
 {
   "name": "yyyy",
   "main": "works.js",
-  "compatibility_date": "2024-10-01",
+  "compatibility_date": "2027-01-01",
   "observability": {
-    "enabled": true
-  }
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "services": [
+    {
+      "binding": "SUBLINK",
+      "service": "sublink-worker"
+    }
+  ]
 }
